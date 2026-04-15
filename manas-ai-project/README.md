@@ -142,36 +142,48 @@ OpenNext config: [open-next.config.ts](./open-next.config.ts)
 ```
 manas-ai-project/
 ├── app/
-│   ├── page.tsx               # Homepage — all sections assembled
-│   ├── layout.tsx             # Root layout, metadata, fonts
-│   ├── globals.css            # OKLCH theme, animations, bg patterns
-│   ├── privacy/page.tsx       # Privacy Policy
-│   ├── terms/page.tsx         # Terms of Service
-│   ├── contact/               # Standalone contact page
-│   ├── about/
-│   ├── services/
+│   ├── page.tsx                    # Homepage — all sections assembled
+│   ├── layout.tsx                  # Root layout, metadata, fonts
+│   ├── globals.css                 # OKLCH theme, animations, bg patterns
+│   ├── about/page.tsx              # About page — founder section + values
+│   ├── contact/page.tsx            # Standalone contact page
+│   ├── services/page.tsx           # Services detail page
 │   ├── case-studies/
+│   │   ├── page.tsx                # Case studies index — 3 client stories
+│   │   └── [slug]/page.tsx         # Case study detail — SSG
 │   ├── blog/
-│   ├── faq/
-│   └── api/contact/route.ts   # Contact API — rate limiting + Zod validation
+│   │   ├── page.tsx                # Blog index — post cards
+│   │   └── [slug]/page.tsx         # Blog post — MDX rendered — SSG
+│   ├── faq/page.tsx                # FAQ page
+│   ├── privacy/page.tsx            # Privacy Policy
+│   ├── terms/page.tsx              # Terms of Service
+│   └── api/contact/route.ts        # Contact API — Resend email + Zod + rate limit
 ├── components/
-│   ├── header.tsx             # Fixed nav with scroll effect + mobile menu
-│   ├── hero.tsx               # Animated hero section
-│   ├── pain-points.tsx        # 3-card problem section
-│   ├── services.tsx           # 3 service pillars
-│   ├── process.tsx            # 3-step process with connector line
-│   ├── portfolio.tsx          # Engineering / Motif showcase
-│   ├── contact-section.tsx    # Contact form with real API + benefits panel
-│   ├── footer.tsx             # Footer with links and location
-│   ├── structured-data.tsx    # JSON-LD schema for SEO
-│   └── ui/                    # shadcn/ui components (button, input, label, select)
+│   ├── header.tsx                  # Fixed nav, active links, mobile menu
+│   ├── hero.tsx                    # Animated hero section
+│   ├── pain-points.tsx             # 3-card problem section
+│   ├── services.tsx                # 3 service pillars
+│   ├── process.tsx                 # 3-step process with connector line
+│   ├── portfolio.tsx               # Engineering / Motif showcase
+│   ├── contact-section.tsx         # Contact form with real API + benefits panel
+│   ├── footer.tsx                  # Footer with links and location
+│   ├── page-layout.tsx             # Shared header+footer wrapper for sub-pages
+│   ├── mdx-components.tsx          # Custom MDX component overrides
+│   ├── structured-data.tsx         # JSON-LD schema for SEO
+│   └── ui/                         # shadcn/ui components
+├── content/
+│   └── blog/                       # MDX blog posts
+│       ├── 5-signs-your-business-is-ready-for-ai-automation.mdx
+│       └── how-we-automated-20-hours-for-a-bothell-real-estate-agency.mdx
 ├── lib/
-│   ├── site-config.ts         # Site-wide constants
-│   ├── rate-limit.ts          # In-memory rate limiter
-│   └── utils.ts               # cn() helper
-├── DESIGN.md                  # Design system specification
-├── wrangler.jsonc             # Cloudflare Workers config
-└── open-next.config.ts        # OpenNext adapter config
+│   ├── blog.ts                     # Blog post loader — fs + gray-matter
+│   ├── case-studies.ts             # Case study data (TypeScript)
+│   ├── site-config.ts              # Site-wide constants
+│   ├── rate-limit.ts               # In-memory rate limiter
+│   └── utils.ts                    # cn() helper
+├── DESIGN.md                       # Design system specification
+├── wrangler.jsonc                  # Cloudflare Workers config
+└── open-next.config.ts             # OpenNext adapter config
 ```
 
 ---
@@ -196,13 +208,21 @@ manas-ai-project/
 - [x] Terms of Service page
 - [x] shadcn/ui components (button, input, label, select)
 
-### Phase 2 — Upcoming
-- [ ] Case studies with rich layouts and real client stories
-- [ ] Blog with MDX support
-- [ ] About page redesign with team/founder section
-- [ ] Email delivery integration (Resend)
+### Phase 2 — Content & Integration (completed April 2026)
+- [x] Case studies with rich layouts — 3 studies (Real Estate, Med-Spa, Home Services)
+- [x] Blog with MDX support — 2 starter posts, gray-matter frontmatter, static SSG
+- [x] About page redesign with founder section and company values
+- [x] FAQ page rebuilt with detailed Q&A
+- [x] Email delivery integration (Resend) with branded HTML email template
+- [x] Shared `PageLayout` wrapper for all sub-pages (header + footer)
+- [x] Header nav updated — Case Studies + Blog links, active link highlighting
+- [x] Contact form connected to Resend API with graceful fallback
+
+### Phase 3 — Upcoming
 - [ ] Performance audit and Core Web Vitals optimization
 - [ ] OG image for social sharing
+- [ ] Analytics integration
+- [ ] More blog posts and case studies
 
 ---
 

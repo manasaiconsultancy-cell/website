@@ -1,123 +1,108 @@
-import type { Metadata } from "next";
-import { FAQSchema } from "@/components/structured-data";
-import { SITE_CONFIG } from "@/lib/site-config";
+import type { Metadata } from "next"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
+import { FAQSchema } from "@/components/structured-data"
+import { PageLayout } from "@/components/page-layout"
+import { SITE_CONFIG } from "@/lib/site-config"
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
   description:
-    "Common questions about AI consulting, implementation timelines, costs, and how Manas AI Consultancy can help your business.",
-  alternates: {
-    canonical: `${SITE_CONFIG.url}/faq`,
-  },
+    "Common questions about AI automation for local businesses — timelines, pricing, what we build, and how the process works.",
+  alternates: { canonical: `${SITE_CONFIG.url}/faq` },
   openGraph: {
-    title: "AI Consulting FAQ | Manas AI Consultancy",
-    description:
-      "Answers to common questions about AI consulting services.",
+    title: "AI Automation FAQ | Manas AI Consulting",
+    description: "Answers to common questions about our AI automation services.",
     url: `${SITE_CONFIG.url}/faq`,
   },
-};
+}
 
-/**
- * FAQ content — structured for both human readers and AI retrieval.
- *
- * These Q&A pairs are used for:
- *  1. The visible FAQ page
- *  2. FAQPage JSON-LD structured data (rich results in Google)
- *  3. AI-generated answer citations (ChatGPT, Perplexity, etc.)
- *
- * Write answers that are:
- *  - Direct and specific (lead with the answer)
- *  - 2-4 sentences each
- *  - Include relevant keywords naturally
- */
 const faqs = [
   {
-    question: "What does an AI consultancy do?",
+    question: "What kinds of businesses do you work with?",
     answer:
-      "An AI consultancy helps businesses identify opportunities to use artificial intelligence, develops implementation strategies, and provides hands-on support for building and deploying AI solutions. Services typically include AI readiness assessments, strategy development, machine learning implementation, and team training.",
+      "We focus on local and regional small businesses — real estate agencies, med-spas, home services companies, professional service firms, and retail. If your team is spending hours on repetitive work that doesn't require your expertise, we can probably help.",
   },
   {
-    question: "How long does a typical AI consulting engagement take?",
+    question: "How long does an engagement take?",
     answer:
-      "Timelines vary based on scope. An AI readiness assessment typically takes 2-4 weeks. A full strategy engagement runs 6-10 weeks. End-to-end AI implementation projects range from 3 to 12 months depending on complexity, data readiness, and organizational factors.",
+      "Most engagements run 2–4 weeks from audit to deployment. The Launchpad Audit takes 1–2 days. We deliver a Blueprint in 3–5 days. Deployment and training typically takes 2–4 weeks depending on complexity.",
   },
   {
-    question: "How much does AI consulting cost?",
+    question: "How much does it cost?",
     answer:
-      "AI consulting fees depend on the type of engagement. Assessment and strategy projects may range from $10,000 to $50,000. Full implementation projects vary widely based on scope and complexity. We provide detailed proposals with transparent pricing after an initial discovery call.",
+      "All engagements are flat-fee — no hourly billing, no surprises. Project fees vary based on scope, but most of our engagements run between $4,000 and $12,000 all-in. We provide a specific quote in the Blueprint phase before you commit to any build work.",
   },
   {
-    question: "Do we need a large dataset to start using AI?",
+    question: "How quickly will I see ROI?",
     answer:
-      "Not necessarily. While traditional machine learning models require significant training data, modern approaches like transfer learning, foundation models, and pre-trained large language models can deliver value with much smaller datasets. We assess your data readiness as part of every engagement.",
+      "Most clients see full ROI within 60 days. The math is simple: if we save you 20 hours per week and your effective hourly rate is $100, that's $8,000 per month in recovered capacity — before counting revenue upside from faster lead response and higher conversion rates.",
   },
   {
-    question: "What industries do you work with?",
+    question: "Do I need to change my existing software?",
     answer:
-      "We work across industries including financial services, healthcare, manufacturing, retail, technology, and professional services. AI applications exist in virtually every industry — what matters most is having a clear business problem to solve and organizational commitment to the initiative.",
+      "Usually not. We build integrations between the tools you already use — your CRM, calendar, email, invoicing software, and others. Sometimes we identify redundant tools you can eliminate, but we never force you onto a new platform.",
   },
   {
-    question: "What is an AI readiness assessment?",
+    question: "What is the free AI audit?",
     answer:
-      "An AI readiness assessment evaluates your organization's data infrastructure, technology stack, team capabilities, and strategic alignment to determine where AI can create the most business impact. It results in a prioritized roadmap of AI opportunities with estimated timelines and resource requirements.",
+      "It's a 30-minute discovery call where we map your current workflows, identify your biggest time drains, and give you a plain-language picture of what automation could look like for your specific business. No pitch, no commitment — just a useful conversation.",
   },
   {
-    question: "Can you help with AI governance and responsible AI?",
+    question: "Do you build custom software or use existing tools?",
     answer:
-      "Yes. We help organizations develop AI governance frameworks that cover model fairness, transparency, accountability, and compliance with emerging regulations. This includes bias auditing, documentation practices, human oversight processes, and risk assessment methodologies.",
+      "Both. We start by evaluating whether existing automation platforms (like Zapier, Make, or AI APIs) can solve your problem before building anything custom. When off-the-shelf tools fit, they're faster and cheaper. When they don't, we build bespoke solutions — as we did with our own product, Motif.",
   },
   {
-    question: "Do you build custom AI models or use off-the-shelf solutions?",
+    question: "What happens after the project is delivered?",
     answer:
-      "Both. We recommend the approach that best fits your needs and budget. Many business problems can be solved effectively with existing AI platforms and APIs, while others require custom model development. We always start by evaluating whether existing tools meet your requirements before recommending custom development.",
+      "We train your team on everything we build and document the systems clearly. We remain available for questions after launch. For ongoing changes or new automation work, we offer follow-on project engagements.",
   },
-];
+]
 
 export default function FAQPage() {
   return (
     <>
-      {/* FAQ structured data for rich snippets */}
       <FAQSchema questions={faqs} />
+      <PageLayout>
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+          <div className="mb-16">
+            <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">
+              FAQ
+            </p>
+            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-foreground mb-4">
+              Common Questions
+            </h1>
+            <p className="text-lg text-muted-foreground">
+              Everything you need to know about working with Manas AI.
+            </p>
+          </div>
 
-      <main className="min-h-screen px-6 py-24 max-w-3xl mx-auto">
-        <header className="mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-[#fafafa] mb-4">
-            Frequently Asked Questions
-          </h1>
-          <p className="text-lg text-[#a1a1aa]">
-            Common questions about our AI consulting services and approach.
-          </p>
-        </header>
+          <div className="space-y-0 divide-y divide-border/50">
+            {faqs.map((faq) => (
+              <article key={faq.question} className="py-8">
+                <h2 className="text-lg font-semibold text-foreground mb-3">
+                  {faq.question}
+                </h2>
+                <p className="text-muted-foreground leading-relaxed">{faq.answer}</p>
+              </article>
+            ))}
+          </div>
 
-        <div className="space-y-8">
-          {faqs.map((faq, index) => (
-            <article
-              key={index}
-              className="border-b border-[#27272a] pb-8 last:border-0"
+          <div className="mt-16 p-8 rounded-3xl border border-primary/20 bg-primary/5 text-center">
+            <h2 className="text-xl font-bold text-foreground mb-2">Have another question?</h2>
+            <p className="text-muted-foreground mb-6">
+              The fastest way to get an answer is a quick 30-minute call.
+            </p>
+            <Link
+              href="/#contact"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors"
             >
-              <h2 className="text-lg font-bold text-[#fafafa] mb-3">
-                {faq.question}
-              </h2>
-              <p className="text-[#a1a1aa] leading-relaxed">{faq.answer}</p>
-            </article>
-          ))}
+              Book Free AI Audit <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
-
-        <div className="mt-16 p-8 rounded-lg border border-[#27272a] bg-[#0c0c0f] text-center">
-          <h2 className="text-xl font-bold text-[#fafafa] mb-2">
-            Have another question?
-          </h2>
-          <p className="text-[#a1a1aa] mb-6">
-            We are happy to discuss your specific situation.
-          </p>
-          <a
-            href="/contact"
-            className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-[#a78bfa] text-[#09090b] font-semibold hover:bg-[#8b5cf6] transition-colors"
-          >
-            Contact Us
-          </a>
-        </div>
-      </main>
+      </PageLayout>
     </>
-  );
+  )
 }

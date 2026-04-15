@@ -1,47 +1,24 @@
-import type { Metadata } from "next";
-import { SITE_CONFIG } from "@/lib/site-config";
-import { ContactForm } from "./contact-form";
+import type { Metadata } from "next"
+import { PageLayout } from "@/components/page-layout"
+import { ContactSection } from "@/components/contact-section"
+import { SITE_CONFIG } from "@/lib/site-config"
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  title: "Book Your Free AI Audit",
   description:
-    "Get in touch with Manas AI Consultancy to discuss your AI strategy, implementation, or training needs.",
-  alternates: {
-    canonical: `${SITE_CONFIG.url}/contact`,
-  },
+    "Book a free 30-minute discovery call with Manas AI Consulting. We'll map your workflows, identify automation opportunities, and give you a clear plan.",
+  alternates: { canonical: `${SITE_CONFIG.url}/contact` },
   openGraph: {
-    title: "Contact Manas AI Consultancy",
-    description: "Start a conversation about your AI project.",
+    title: "Book Free AI Audit | Manas AI Consulting",
+    description: "30-minute discovery call. No commitment. Custom automation roadmap.",
     url: `${SITE_CONFIG.url}/contact`,
   },
-};
+}
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen px-6 py-24 max-w-2xl mx-auto">
-      <header className="mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-[#fafafa] mb-4">
-          Get in Touch
-        </h1>
-        <p className="text-lg text-[#a1a1aa]">
-          Tell us about your project and we will get back to you within one
-          business day.
-        </p>
-      </header>
-
-      <ContactForm />
-
-      <div className="mt-12 pt-8 border-t border-[#27272a]">
-        <p className="text-sm text-[#a1a1aa]">
-          You can also reach us directly at{" "}
-          <a
-            href={`mailto:${SITE_CONFIG.email}`}
-            className="text-[#a78bfa] hover:underline"
-          >
-            {SITE_CONFIG.email}
-          </a>
-        </p>
-      </div>
-    </main>
-  );
+    <PageLayout>
+      <ContactSection />
+    </PageLayout>
+  )
 }
