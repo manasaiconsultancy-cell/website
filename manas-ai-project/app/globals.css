@@ -3,68 +3,76 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Light mode base (fallback) */
 :root {
-  /* Obsidian Dark — from DESIGN.md */
-  --background: 0 0% 3.5%; /* #09090b */
-  --foreground: 0 0% 98%; /* #fafafa */
+  --background: oklch(0.995 0 0);
+  --foreground: oklch(0.25 0.02 265);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.25 0.02 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.25 0.02 265);
+  --primary: oklch(0.59 0.22 280);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.965 0.005 265);
+  --secondary-foreground: oklch(0.25 0.02 265);
+  --muted: oklch(0.96 0.005 265);
+  --muted-foreground: oklch(0.5 0.015 265);
+  --accent: oklch(0.59 0.22 280);
+  --accent-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.92 0.005 265);
+  --input: oklch(0.92 0.005 265);
+  --ring: oklch(0.59 0.22 280);
+  --radius: 0.625rem;
+}
 
-  --card: 0 0% 4.7%; /* #0c0c0f */
-  --card-foreground: 0 0% 98%;
-
-  --popover: 0 0% 4.7%;
-  --popover-foreground: 0 0% 98%;
-
-  --primary: 258 90% 76%; /* #a78bfa — soft violet */
-  --primary-foreground: 0 0% 3.5%;
-
-  --secondary: 240 4% 16%; /* #27272a */
-  --secondary-foreground: 0 0% 98%;
-
-  --muted: 240 4% 16%;
-  --muted-foreground: 240 5% 65%; /* #a1a1aa */
-
-  --accent: 258 90% 76%;
-  --accent-foreground: 0 0% 3.5%;
-
-  --destructive: 0 84% 60%; /* #ef4444 — errors only */
-  --destructive-foreground: 0 0% 98%;
-
-  --success: 160 60% 52%; /* #34d399 — emerald green */
-
-  --border: 240 4% 16%; /* #27272a */
-  --input: 240 4% 16%;
-  --ring: 258 90% 76%; /* violet focus ring */
-
-  --radius: 0.5rem;
-
-  /* Surface scale (zinc-based) */
-  --surface-lowest: 240 10% 4%; /* #0c0c0f */
-  --surface-low: 240 6% 8%;
-  --surface-container: 240 6% 10%;
-  --surface-high: 240 4% 14%;
-  --surface-highest: 240 4% 16%; /* #27272a */
+/* Obsidian Dark — active theme (html has class="dark") */
+.dark {
+  --background: oklch(0.09 0.005 265);       /* #09090b near-black */
+  --foreground: oklch(0.985 0 0);             /* #fafafa */
+  --card: oklch(0.115 0.005 265);             /* #0c0c0f */
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.115 0.005 265);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.72 0.17 280);            /* #a78bfa soft violet */
+  --primary-foreground: oklch(0.09 0.005 265);
+  --secondary: oklch(0.2 0.01 265);           /* #27272a */
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.2 0.01 265);
+  --muted-foreground: oklch(0.64 0.01 265);   /* #a1a1aa */
+  --accent: oklch(0.72 0.17 280);
+  --accent-foreground: oklch(0.09 0.005 265);
+  --destructive: oklch(0.58 0.24 27);         /* #ef4444 errors only */
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.2 0.01 265);              /* #27272a */
+  --input: oklch(0.2 0.01 265);
+  --ring: oklch(0.72 0.17 280);               /* violet focus ring */
+  --radius: 0.625rem;
 }
 
 @theme inline {
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,31 +81,68 @@
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-border outline-ring/50;
   }
-
   body {
     @apply bg-background text-foreground;
-    font-family: var(--font-geist-sans), system-ui, sans-serif;
+    font-family: var(--font-geist-sans, var(--font-sans)), system-ui, sans-serif;
   }
-
-  /* Focus rings — violet, 2px, 2px offset (DESIGN.md) */
-  *:focus-visible {
-    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
-  }
-
-  /* Typography from DESIGN.md */
-  h1,
-  h2,
-  h3,
-  h4 {
+  h1, h2, h3, h4 {
     letter-spacing: -0.02em;
     font-weight: 700;
   }
-
-  /* Code blocks — surface_container_lowest */
-  pre,
-  code {
-    font-family: var(--font-geist-mono), monospace;
+  pre, code {
+    font-family: var(--font-geist-mono, var(--font-mono)), monospace;
   }
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+/* ─── Animations ──────────────────────────────────────────── */
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50%       { background-position: 100% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%       { transform: translateY(-20px) rotate(5deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50%       { opacity: 0.7; transform: scale(1.05); }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 8s ease-in-out 2s infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* ─── Background patterns ─────────────────────────────────── */
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
 }

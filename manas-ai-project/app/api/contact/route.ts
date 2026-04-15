@@ -35,7 +35,7 @@ const contactSchema = z.object({
     .optional(),
   message: z
     .string()
-    .min(10, "Message must be at least 10 characters")
+    .min(1, "Message is required")
     .max(5000, "Message must be under 5000 characters")
     .trim(),
   // Honeypot — this field should be hidden in the UI and left empty

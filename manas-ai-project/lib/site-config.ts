@@ -4,21 +4,21 @@
  */
 
 export const SITE_CONFIG = {
-  name: "Manas AI Consultancy",
+  name: "Manas AI Consulting",
   url: "https://www.manasaiconsultancy.com",
   description:
-    "Manas AI Consultancy helps businesses adopt artificial intelligence with strategy, implementation, and training services.",
-  tagline: "AI Strategy & Implementation",
+    "We help local businesses automate daily operations, scale marketing, and reclaim 20+ hours a week. Based in Bothell, Washington. Serving the Eastside.",
+  tagline: "Practical AI for Local Business",
 
   // Update with your actual contact info
   email: "hello@manasaiconsultancy.com",
   phone: "", // e.g. "+1-555-123-4567"
 
-  // Update with your actual location
+  // Location
   address: {
     street: "",
-    city: "",
-    state: "",
+    city: "Bothell",
+    state: "WA",
     zip: "",
     country: "US",
   },
@@ -32,14 +32,12 @@ export const SITE_CONFIG = {
 
   // Services offered — used for structured data and throughout the site
   services: [
+    "Operations Automation",
+    "AI Marketing Engines",
+    "Custom App Development",
+    "Workflow Optimization",
+    "Client Onboarding Automation",
     "AI Strategy Consulting",
-    "Machine Learning Implementation",
-    "AI Readiness Assessment",
-    "AI Training and Workshops",
-    "Data Strategy & Architecture",
-    "AI Governance & Ethics",
-    "Natural Language Processing Solutions",
-    "Computer Vision Solutions",
   ],
 
   // Areas of expertise — used for structured data (knowsAbout)
