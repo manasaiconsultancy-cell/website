@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Obsidian Dark — from DESIGN.md */
+  --background: 0 0% 3.5%; /* #09090b */
+  --foreground: 0 0% 98%; /* #fafafa */
+
+  --card: 0 0% 4.7%; /* #0c0c0f */
+  --card-foreground: 0 0% 98%;
+
+  --popover: 0 0% 4.7%;
+  --popover-foreground: 0 0% 98%;
+
+  --primary: 258 90% 76%; /* #a78bfa — soft violet */
+  --primary-foreground: 0 0% 3.5%;
+
+  --secondary: 240 4% 16%; /* #27272a */
+  --secondary-foreground: 0 0% 98%;
+
+  --muted: 240 4% 16%;
+  --muted-foreground: 240 5% 65%; /* #a1a1aa */
+
+  --accent: 258 90% 76%;
+  --accent-foreground: 0 0% 3.5%;
+
+  --destructive: 0 84% 60%; /* #ef4444 — errors only */
+  --destructive-foreground: 0 0% 98%;
+
+  --success: 160 60% 52%; /* #34d399 — emerald green */
+
+  --border: 240 4% 16%; /* #27272a */
+  --input: 240 4% 16%;
+  --ring: 258 90% 76%; /* violet focus ring */
+
+  --radius: 0.5rem;
+
+  /* Surface scale (zinc-based) */
+  --surface-lowest: 240 10% 4%; /* #0c0c0f */
+  --surface-low: 240 6% 8%;
+  --surface-container: 240 6% 10%;
+  --surface-high: 240 4% 14%;
+  --surface-highest: 240 4% 16%; /* #27272a */
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+  }
+
+  /* Focus rings — violet, 2px, 2px offset (DESIGN.md) */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Typography from DESIGN.md */
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  /* Code blocks — surface_container_lowest */
+  pre,
+  code {
+    font-family: var(--font-geist-mono), monospace;
+  }
+}
